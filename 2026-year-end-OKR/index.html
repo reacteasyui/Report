@@ -5104,6 +5104,79 @@
       height:13px;
     }
   
+    /* HR overview: 3-column layout with commercial demand summary */
+    #hr.hr-focus .hr-kpi-commercial .kpi-value { color:#1f8f5f; }
+    #hr.hr-focus .hr-chart-grid {
+      grid-template-columns:minmax(0,1.2fr) minmax(0,.95fr) minmax(0,.85fr);
+      gap:16px;
+    }
+    #hr.hr-focus .hr-chart-grid .chart-card.hr-priority-card .chart-copy { padding:13px 16px 8px; }
+    #hr.hr-focus .hr-chart-grid .chart-card.hr-priority-card .hr-priority-stacks {
+      flex:1 1 auto; min-height:0; display:grid; grid-template-rows:repeat(2,minmax(0,1fr));
+    }
+    #hr.hr-focus .hr-chart-grid .chart-card.hr-priority-card .hr-priority-block {
+      display:flex; flex-direction:column; min-height:0; padding:8px 12px 6px;
+    }
+    #hr.hr-focus .hr-chart-grid .chart-card.hr-priority-card .hr-priority-block + .hr-priority-block {
+      border-top:1px solid #efede7;
+    }
+    #hr.hr-focus .hr-chart-grid .chart-card.hr-priority-card .hr-priority-label {
+      display:flex; align-items:baseline; justify-content:space-between; flex:0 0 auto; margin-bottom:2px;
+    }
+    #hr.hr-focus .hr-chart-grid .chart-card.hr-priority-card .hr-priority-label strong {
+      color:var(--ink); font-size:12.5px; font-weight:770;
+    }
+    #hr.hr-focus .hr-chart-grid .chart-card.hr-priority-card .hr-priority-label span {
+      color:var(--muted); font-size:10.5px;
+    }
+    #hr.hr-focus .hr-chart-grid .chart-card.hr-priority-card .hr-priority-donut {
+      flex:1 1 auto; min-height:0; padding:0 4px;
+    }
+    #hr.hr-focus .hr-chart-grid .chart-card.hr-priority-card .hr-priority-donut .donut-layout {
+      display:flex; flex-direction:row; align-items:center; justify-content:center;
+      height:100%; min-height:0; gap:8px;
+    }
+    #hr.hr-focus .hr-chart-grid .chart-card.hr-priority-card .hr-priority-donut .donut-wrap { width:min(126px,48%); }
+    #hr.hr-focus .hr-chart-grid .chart-card.hr-priority-card .hr-priority-donut .donut-total { font-size:19px; }
+    #hr.hr-focus .hr-chart-grid .chart-card.hr-priority-card .hr-priority-donut .donut-caption { font-size:9px; }
+    #hr.hr-focus .hr-chart-grid .chart-card.hr-priority-card .hr-priority-donut .donut-legend {
+      display:grid; grid-template-columns:1fr; gap:6px; min-width:0;
+    }
+    #hr.hr-focus .hr-chart-grid .chart-card.hr-priority-card .hr-priority-donut .donut-legend-item {
+      grid-template-columns:8px 24px minmax(60px,1fr); gap:5px; font-size:10px;
+    }
+    #hr.hr-focus .hr-commercial-card {
+      background:#fffdf8;
+      border-color:rgba(242,194,48,.42);
+    }
+    #hr.hr-focus .hr-commercial-card .chart-copy { background:#fffdf2; border-bottom-color:rgba(242,194,48,.28); }
+    #hr.hr-focus .hr-commercial-hero {
+      display:flex; align-items:baseline; gap:10px; margin:14px 18px 2px;
+      padding:10px 14px; border:1px solid rgba(242,194,48,.35); border-radius:10px;
+      background:linear-gradient(90deg,#fff6d2,#fffdf2);
+    }
+    #hr.hr-focus .hr-commercial-hero strong { color:#1f8f5f; font:800 34px/1 var(--number-font); }
+    #hr.hr-focus .hr-commercial-hero span { color:var(--muted); font-size:11.5px; }
+    #hr.hr-focus .hr-commercial-chart {
+      flex:1 1 auto; min-height:0; display:flex; flex-direction:column; justify-content:center;
+      padding:4px 18px 8px;
+    }
+    #hr.hr-focus .hr-commercial-chart .hbar-chart { gap:13px; }
+    #hr.hr-focus .hr-commercial-chart .hbar-row {
+      grid-template-columns:minmax(60px,80px) 1fr 28px; gap:10px; min-height:20px;
+    }
+    #hr.hr-focus .hr-commercial-chart .hbar-label,
+    #hr.hr-focus .hr-commercial-chart .hbar-value { font-size:11.5px; }
+    #hr.hr-focus .hr-commercial-chart .hbar-track { height:12px; }
+    #hr.hr-focus .hr-commercial-chart .hbar-row.rank-1 .hbar-fill { background:linear-gradient(90deg,#ffe075,#f2c230); }
+    #hr.hr-focus .hr-commercial-chart .hbar-row.rank-2 .hbar-fill { background:linear-gradient(90deg,#8fd9b7,#1f8f5f); }
+    #hr.hr-focus .hr-commercial-chart .hbar-row.rank-3 .hbar-fill { background:linear-gradient(90deg,#cfe4ef,#7fa4b8); }
+    #hr.hr-focus .hr-commercial-note {
+      flex:0 0 auto; margin:0 18px 16px; padding-top:9px;
+      border-top:1px dashed rgba(242,194,48,.42);
+      color:var(--muted); font-size:10.5px; line-height:1.45;
+    }
+
     /* ===== 2026 Year-end additions ===== */
     #ph-sched-limit.ph-sched-limit .slide-stage,
     #osm-blacklist.osm-blacklist .slide-stage,
@@ -5593,24 +5666,39 @@
     <section id="hr" class="reveal hr-focus" data-contract-section="key-findings">
       <div class="section-number">01 / HR DELIVERY</div>
       <h2>需求上线概览</h2>
-      <p class="lede">考勤、消息等模块，全年累计完成上线需求 73 个，HR Product 以 25 项成为第一需求来源。</p>
+      <p class="lede">考勤、消息等模块，全年累计完成内部需求 73 个、Flash HR 商业化需求 8 个；HR Product 以 25 项成为第一需求来源。</p>
       <div class="kpi-strip hr-kpis">
-        <article class="kpi primary"><div class="kpi-label">HR线完成上线总数</div><div class="kpi-value counter" data-target="73">0</div><div class="kpi-note">2026 全年</div></article>
-        <article class="kpi"><div class="kpi-label">HR Product 需求</div><div class="kpi-value">25</div><div class="kpi-note">占上线总数 34.2%</div></article>
+        <article class="kpi primary"><div class="kpi-label">内部上线需求总数</div><div class="kpi-value counter" data-target="73">0</div><div class="kpi-note">2026 全年</div></article>
+        <article class="kpi hr-kpi-commercial"><div class="kpi-label">Flash HR 商业化需求</div><div class="kpi-value counter" data-target="8">0</div><div class="kpi-note">合并口径 8 个需求上线</div></article>
+        <article class="kpi"><div class="kpi-label">HR Product 需求</div><div class="kpi-value">25</div><div class="kpi-note">占内部上线 34.2%</div></article>
         <article class="kpi"><div class="kpi-label">P0 需求</div><div class="kpi-value">11</div><div class="kpi-note">占比 15.1%</div></article>
-        <article class="kpi"><div class="kpi-label">多业务方联合需求</div><div class="kpi-value">13</div><div class="kpi-note">由 2–3 个业务方共同提出</div></article>
       </div>
       <div class="chart-grid hr-chart-grid">
         <article class="chart-card">
-          <div class="chart-copy"><h3>业务方上线需求分布</h3><p>HR Product 25 项领跑，Network 16 项第二；13 项需求由多业务方联合提出。</p></div>
+          <div class="chart-copy"><h3>集团内部 · 业务方需求分布</h3><p>HR Product 25 项领跑，Network 16 项第二；13 项需求由多业务方联合提出。</p></div>
           <div class="live-chart hr-business-chart" data-chart="hr-business" aria-label="HR线业务方上线需求分布动态柱状图"></div>
         </article>
-        <article class="chart-card">
-          <div class="chart-copy"><h3>优先级分布</h3><p>P1 需求为交付主体，P0 需求 11 项占比 15.1%。</p></div>
-          <div class="live-chart" data-chart="hr-priority" aria-label="HR线优先级分布动态环形图"></div>
+        <article class="chart-card hr-commercial-card">
+          <div class="chart-copy"><h3>Flash HR 商业化需求</h3><p>以考勤类为核心，合并口径 8 个需求上线。</p></div>
+          <div class="hr-commercial-hero"><strong>8</strong><span>个商业化需求 · 分类计数 9 项</span></div>
+          <div class="live-chart hr-commercial-chart" data-chart="hr-commercial" aria-label="Flash HR商业化需求类别分布动态柱状图"></div>
+          <p class="hr-commercial-note">注：其中 1 项包含考勤+消息，基础建设类包含所有模块，合并为 8 个需求上线。</p>
+        </article>
+        <article class="chart-card hr-priority-card">
+          <div class="chart-copy"><h3>优先级分布</h3><p>内部以 P1 为主（84.9%）；商业化 P0 / P1 各 4 项。</p></div>
+          <div class="hr-priority-stacks">
+            <div class="hr-priority-block">
+              <div class="hr-priority-label"><strong>集团内部</strong><span>共 73 项</span></div>
+              <div class="live-chart hr-priority-donut" data-chart="hr-priority" aria-label="集团内部需求优先级分布动态环形图"></div>
+            </div>
+            <div class="hr-priority-block">
+              <div class="hr-priority-label"><strong>Flash HR 商业化</strong><span>共 8 项</span></div>
+              <div class="live-chart hr-priority-donut" data-chart="hr-priority-commercial" aria-label="商业化需求优先级分布动态环形图"></div>
+            </div>
+          </div>
         </article>
       </div>
-      <div class="conclusion-card hr-conclusion"><span>关键结论</span><p>HR Product 以 25 项（34.2%）位居第一，Network 16 项（21.9%）位列第二，二者合计 41 项占 <strong>56.2%</strong>；P0 11 项（15.1%）、P1 62 项（84.9%），以常规迭代优化为主；13 项需求由 2–3 个业务方联合提出，跨业务协同特征明显。</p></div>
+      <div class="conclusion-card hr-conclusion"><span>关键结论</span><p>HR Product 以 25 项（34.2%）位居第一，Network 16 项（21.9%）位列第二，二者合计 41 项占 <strong>56.2%</strong>；P0 11 项（15.1%）、P1 62 项（84.9%），13 项由 2–3 个业务方联合提出。商业化侧完成 <strong>8 个</strong>需求上线（考勤类 6、基础建设 2、消息类 1，含跨类合并），优先级 P0 / P1 各 4 项（各 50%），产品直接输出能力稳步提升。</p></div>
     </section>
 
     <section id="ph-sched-limit" class="reveal ph-sched-limit">
@@ -7607,7 +7695,7 @@
     };
     document.querySelectorAll(".counter").forEach(resetCounter);
 
-    const chartData = {"hr-business":{"type":"horizontal","total":73,"precision":1,"valueLabel":"需求数量","items":[["HR Product",25],["Network",16],["Hub",10],["PBP",10],["PPM",5],["C&B",4],["ER",4],["FFM",4],["其余10个业务方",11]]},"hr-priority":{"type":"donut","total":73,"items":[["P0",11],["P1",62]]},"ot-hours":{"type":"donut","total":136,"items":[["泰国",128],["菲律宾",8]],"counts":{"泰国":16,"菲律宾":1},"caption":"拦截时长(h)","valueLabel":"拦截时长","unit":"h","legendMode":"percentage"},"hub-batch-share":{"type":"batch-area","batchAxisMax":500,"labels":["2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"],"countries":[{"name":"泰国","color":"#f2c230","requests":[163,179,155,206,189,248,133,635,281,356,99],"single":[105,120,97,145,138,215,107,180,145,100,85],"batch":[58,59,58,61,51,33,26,455,136,256,14],"share":[35.58,32.96,37.42,29.61,26.98,13.31,19.55,71.65,48.4,71.91,14.14],"ids":[407,664,609,2562,599,385,188,3070,906,2141,50]},{"name":"菲律宾","color":"#5a7184","requests":[1075,855,672,719,777,626,863,1083,212,13,8],"single":[1011,713,552,544,559,407,619,801,139,13,8],"batch":[64,142,120,175,218,219,244,282,73,0,0],"share":[5.95,16.61,17.86,24.34,28.06,34.98,28.27,26.04,34.43,0.0,0.0],"ids":[1956,5362,4474,5506,5063,5930,6076,6183,1830,0,0]}]},"thai-labor-requirement":{"type":"donut","total":60167,"caption":"申请外协单总数","precision":2,"legendMode":"percentage","items":[["不限国籍",24797],["外籍劳工申请",7576],["泰国籍劳工申请",27794]]},"contract-auto-position":{"type":"horizontal","compact":true,"total":291,"precision":2,"valueLabel":"职位人数","items":[["Fleet Driver (10W)",113],["Fleet Driver (6W)",27],["DC Officer",13],["Intern",12],["Customer Service Officer",11],["Collection Officer (Project)",9],["VOC Officer",7],["QAQC Officer",6],["Paralegal",5],["BD Officer",5],["Project Specialist",4],["Sales Development Specialist",4],["其余53个职位",75]]},"shift-batch-trend":{"type":"line","height":340,"pad":{"left":42,"right":40,"top":24,"bottom":58},"labels":["3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"],"series":[{"name":"操作总次数","color":"#5a7184","values":[8,31,21,26,20,22,51,39,40,46],"suffix":"次"},{"name":"批量处理次数","color":"#f2c230","values":[3,5,9,4,1,3,8,5,4,10],"suffix":"次"},{"name":"批量处理记录数","color":"#1f8f5f","values":[16,31,75,29,5,18,63,36,19,45],"suffix":"条"}]},"osm-monthly":{"type":"grouped","labels":["7月","8月","9月","10月","11月","12月"],"series":[{"name":"泰国 OSM 命中","values":[10,5,8,12,3,3],"className":"gold","color":"#f2c230"},{"name":"菲律宾 OSM 命中","values":[0,0,0,0,4,0],"className":"secondary","color":"#5a7184"}]},"osm-vendor":{"type":"horizontal","total":45,"precision":1,"valueLabel":"命中数","items":[["泰国 · PG",15],["泰国 · RIT",12],["泰国 · SPT",6],["泰国 · FN22",3],["泰国 · G4S",3],["泰国 · WAS",1],["泰国 · PW",1],["菲律宾 · Eagle PN12",2],["菲律宾 · Eagle PN5",2]]},"hero-monthly":{"type":"grouped","labels":["9月","10月","11月","12月"],"series":[{"name":"泰国","values":[3,18,3,3],"className":"gold","color":"#f2c230"},{"name":"菲律宾","values":[0,0,1,0],"className":"secondary","color":"#5a7184"}]},"hero-position":{"type":"donut","total":27,"caption":"获评人员","precision":1,"legendMode":"percentage","valueLabel":"人数","items":[["Bike Courier",16],["Van Courier",7],["Branch Supervisor",3],["DC Officer",1]]},"wfh-span":{"type":"horizontal","total":2329,"precision":1,"valueLabel":"申请条数","items":[["10 天及以上",530],["9 天",271],["8 天",26],["7 天",29],["6 天",294],["5 天",278],["4 天",158],["3 天",351],["2 天",392]]}};
+    const chartData = {"hr-business":{"type":"horizontal","total":73,"precision":1,"valueLabel":"需求数量","items":[["HR Product",25],["Network",16],["Hub",10],["PBP",10],["PPM",5],["C&B",4],["ER",4],["FFM",4],["其余10个业务方",11]]},"hr-priority":{"type":"donut","total":73,"items":[["P0",11],["P1",62]],"caption":"内部需求"},"hr-priority-commercial":{"type":"donut","total":8,"items":[["P0",4],["P1",4]],"caption":"商业化需求"},"hr-commercial":{"type":"horizontal","valueLabel":"分类需求数","items":[["考勤类",6],["基础建设",2],["消息类",1]]},"ot-hours":{"type":"donut","total":136,"items":[["泰国",128],["菲律宾",8]],"counts":{"泰国":16,"菲律宾":1},"caption":"拦截时长(h)","valueLabel":"拦截时长","unit":"h","legendMode":"percentage"},"hub-batch-share":{"type":"batch-area","batchAxisMax":500,"labels":["2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"],"countries":[{"name":"泰国","color":"#f2c230","requests":[163,179,155,206,189,248,133,635,281,356,99],"single":[105,120,97,145,138,215,107,180,145,100,85],"batch":[58,59,58,61,51,33,26,455,136,256,14],"share":[35.58,32.96,37.42,29.61,26.98,13.31,19.55,71.65,48.4,71.91,14.14],"ids":[407,664,609,2562,599,385,188,3070,906,2141,50]},{"name":"菲律宾","color":"#5a7184","requests":[1075,855,672,719,777,626,863,1083,212,13,8],"single":[1011,713,552,544,559,407,619,801,139,13,8],"batch":[64,142,120,175,218,219,244,282,73,0,0],"share":[5.95,16.61,17.86,24.34,28.06,34.98,28.27,26.04,34.43,0.0,0.0],"ids":[1956,5362,4474,5506,5063,5930,6076,6183,1830,0,0]}]},"thai-labor-requirement":{"type":"donut","total":60167,"caption":"申请外协单总数","precision":2,"legendMode":"percentage","items":[["不限国籍",24797],["外籍劳工申请",7576],["泰国籍劳工申请",27794]]},"contract-auto-position":{"type":"horizontal","compact":true,"total":291,"precision":2,"valueLabel":"职位人数","items":[["Fleet Driver (10W)",113],["Fleet Driver (6W)",27],["DC Officer",13],["Intern",12],["Customer Service Officer",11],["Collection Officer (Project)",9],["VOC Officer",7],["QAQC Officer",6],["Paralegal",5],["BD Officer",5],["Project Specialist",4],["Sales Development Specialist",4],["其余53个职位",75]]},"shift-batch-trend":{"type":"line","height":340,"pad":{"left":42,"right":40,"top":24,"bottom":58},"labels":["3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"],"series":[{"name":"操作总次数","color":"#5a7184","values":[8,31,21,26,20,22,51,39,40,46],"suffix":"次"},{"name":"批量处理次数","color":"#f2c230","values":[3,5,9,4,1,3,8,5,4,10],"suffix":"次"},{"name":"批量处理记录数","color":"#1f8f5f","values":[16,31,75,29,5,18,63,36,19,45],"suffix":"条"}]},"osm-monthly":{"type":"grouped","labels":["7月","8月","9月","10月","11月","12月"],"series":[{"name":"泰国 OSM 命中","values":[10,5,8,12,3,3],"className":"gold","color":"#f2c230"},{"name":"菲律宾 OSM 命中","values":[0,0,0,0,4,0],"className":"secondary","color":"#5a7184"}]},"osm-vendor":{"type":"horizontal","total":45,"precision":1,"valueLabel":"命中数","items":[["泰国 · PG",15],["泰国 · RIT",12],["泰国 · SPT",6],["泰国 · FN22",3],["泰国 · G4S",3],["泰国 · WAS",1],["泰国 · PW",1],["菲律宾 · Eagle PN12",2],["菲律宾 · Eagle PN5",2]]},"hero-monthly":{"type":"grouped","labels":["9月","10月","11月","12月"],"series":[{"name":"泰国","values":[3,18,3,3],"className":"gold","color":"#f2c230"},{"name":"菲律宾","values":[0,0,1,0],"className":"secondary","color":"#5a7184"}]},"hero-position":{"type":"donut","total":27,"caption":"获评人员","precision":1,"legendMode":"percentage","valueLabel":"人数","items":[["Bike Courier",16],["Van Courier",7],["Branch Supervisor",3],["DC Officer",1]]},"wfh-span":{"type":"horizontal","total":2329,"precision":1,"valueLabel":"申请条数","items":[["10 天及以上",530],["9 天",271],["8 天",26],["7 天",29],["6 天",294],["5 天",278],["4 天",158],["3 天",351],["2 天",392]]}};
 
     const tooltip = document.createElement("div");
     tooltip.className = "chart-tooltip";
